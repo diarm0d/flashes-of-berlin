@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import localFont from 'next/font/local'
+import { Inter, Gabarito } from "next/font/google";
 
-const lazydog = localFont({
-  src: '../../public/fonts/lazy_dog.ttf',
-  variable: '--font-lazydog',
-  display: 'swap',
-})
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const gabarito = Gabarito({
+  variable: "--font-gabarito",
+  subsets: ["latin"],
+});
 
 
 export const metadata: Metadata = {
@@ -22,7 +26,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${lazydog.variable}`}
+        className={`${inter.variable} ${gabarito.variable} antialiased`}
+        suppressHydrationWarning
       >
         {children}
       </body>
